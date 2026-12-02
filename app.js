@@ -1,3 +1,5 @@
+const achievementMembershipDays = 90;
+
 const $ = id => document.getElementById(id);
 
 const rankNames = {
@@ -573,7 +575,7 @@ function render() {
 
   $('copyRequest').disabled = !(
     confirmedDate &&
-    days >= 180 &&
+    days >= achievementMembershipDays &&
     logScore !== null &&
     bossScore !== null &&
     levelScore !== null &&
@@ -660,7 +662,7 @@ function render() {
 
   let note = document.createElement('p');
   note.textContent = 'Point tiers show your progress. PvM ranks also have ' +
-    'Combat Achievement requirements. All achievement ranks require 180 days ' +
+    'Combat Achievement requirements. All achievement ranks require ' + achievementMembershipDays + ' days ' +
     'in the clan. Submit a rank ticket in the AusVanguard Discord for staff ' +
     'review and approval.';
 
@@ -670,7 +672,7 @@ function render() {
 
   for (const s of [
     'Membership: ' +
-      (confirmedDate && days >= 180 ? 'Met' : 'Not verified or not met'),
+      (confirmedDate && days >= achievementMembershipDays ? 'Met' : 'Not verified or not met'),
 
     'PvM CA: ' +
       (ca ? caTiers[ca.tier] + ' (synced)' : 'pending manual verification'),
@@ -998,7 +1000,7 @@ function drawRoster() {
 
   let headers = mode === 'loyalty'
     ? ['Member', 'Current WOM role', 'Days', 'Loyalty tier', 'Next milestone']
-    : ['Member', 'Points', 'Point tier', '180 days', 'CA tier', 'Checked'];
+    : ['Member', 'Points', 'Point tier', achievementMembershipDays + ' days', 'CA tier', 'Checked'];
 
   let hr = t.createTHead().insertRow();
 
@@ -1040,7 +1042,7 @@ function drawRoster() {
       : [
         score(m) ?? '—',
         tierFor(score(m), mode === 'pv' ? rankNames.pv : rankNames.sk),
-        d === null ? 'Unknown' : d >= 180 ? 'Met' : 'Not met',
+        d === null ? 'Unknown' : d >= achievementMembershipDays ? 'Met' : 'Not met',
         c?.ca ?? 'Unknown',
         c?.at
           ? new Date(c.at).toLocaleString() +
