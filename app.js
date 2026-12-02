@@ -2,9 +2,9 @@ const achievementMembershipDays = 90;
 
 const loyaltyTiers = [
   [0, 'Short Green Guy'],
-  [30, 'Red Topaz'],
-  [60, 'Sapphire'],
-  [achievementMembershipDays, 'Emerald']
+  [7, 'Red Topaz'],
+  [30, 'Sapphire'],
+  [60, 'Emerald']
 ];
 
 function loyaltyFor(days) {
