@@ -55,8 +55,8 @@
 <div class="dashboard-status"><p class="widget-description" id="dashboard-status" role="status">Loading clan data…</p><button type="button" id="refresh-dashboard">Refresh clan data</button></div>
 <div class="dashboard-grid">
   <a class="widget leaderboard-widget" href="#leaderboard" aria-labelledby="leaderboard-title">
-    <div class="widget-heading"><h2 id="leaderboard-title">Clan leaderboard</h2><span class="widget-label">Total level · WOM</span></div>
-    <p class="widget-description">Highest synced total levels in the clan.</p>
+    <div class="widget-heading"><h2 id="leaderboard-title">Clan leaderboard</h2><span class="widget-label">Total level &amp; XP · WOM</span></div>
+    <p class="widget-description">Ranked by total level, then total XP.</p>
     <ol class="player-list" id="home-leaderboard"><li class="widget-description">Loading clan standings…</li></ol>
     <div class="widget-footer">Full clan leaderboard</div>
   </a>
@@ -147,7 +147,18 @@
           <input type="checkbox" id="showZero">
           Show zero KC encounters
         </label>
-        <div id="boss">Check an account first.</div>
+        <div id="boss" class="scroll">Check an account first.</div>
+        <details>
+          <summary>All boss KC point milestones</summary>
+          <p>Each column shows the kill count needed to earn that many points.</p>
+          <div id="boss-milestone-table" class="scroll"></div>
+        </details>
+        <details>
+          <summary>All raid KC point milestones</summary>
+          <p>Only the highest-scoring mode in each raid family counts.</p>
+          <div id="raid-milestone-table" class="scroll"></div>
+        </details>
+        <p><a href="#pvm">Browse PvM item points</a> · <a href="#skilling">Browse skilling item points</a></p>
         <p class="muted">
           Each boss has its own kill-count milestones. Only the highest milestone counts. For each raid family, the mode worth more points counts. Advanced modes need fewer kills to reach each milestone.
         </p>
@@ -289,8 +300,9 @@
 
       <h4>PvM points</h4>
       <ul>
-        <li><strong>Equipment unlocks.</strong> Earn the points shown in the <a href="#pvm">PvM catalogue</a> for each qualifying Collection Log unlock. Points primarily reflect the mechanics of the content that earns the item, with smaller allowances for rarity and time. For example, a fire cape earns 15 points and a broken zombie axe earns 5. Sets require every listed piece. Buying an item does not unlock it in the Collection Log.</li>
-        <li><strong>Boss kills and raids.</strong> Each supported boss has its own kill-count milestones based primarily on mechanical difficulty. Your highest milestone counts once. For example, 512 Corporeal Beast kills earn 25 points. Each raid family counts the mode worth more points, and advanced modes generally reach milestones at lower kill counts. The calculator shows the mode counted and the next milestone.</li>
+        <li><strong>Equipment unlocks.</strong> The <a href="#pvm">PvM catalogue</a> shows each qualifying unlock and can be sorted by points. A broken zombie axe earns 5 points, a fire cape or Bandos hilt earns 15, an enhanced crystal weapon seed earns 35, and an infernal cape earns 100. Sets require every listed piece. Bought gear does not count.</li>
+        <li><strong>Boss kill counts.</strong> Each boss has its own milestones. At 500 KC, Scurrius earns 10 points, Corporeal Beast earns 25, and Phosani’s Nightmare earns 40. Only your highest milestone for that boss counts. The calculator shows how many kills remain and how many extra points they earn.</li>
+        <li><strong>Raid completions.</strong> Normal and advanced modes have their own milestones. For example, 100 normal Chambers of Xeric clears earn 30 points, while 150 Challenge Mode clears earn 50. Only the higher score counts for that raid family. The calculator has tables for every boss and raid milestone.</li>
         <li><strong>Combat Achievements.</strong> Your highest completed tier adds its point award. Easy earns 5, Medium 15, Hard 30, Elite 60, Master 125, and Grandmaster 250. For example, Master contributes 125 of the 250 available points.</li>
       </ul>
 
@@ -347,6 +359,6 @@
         AusVanguard · Draft progression scores require staff approval.
       </div>
     </footer>
-  <script src="app.js?v=loyalty-weeks"></script>
+  <script src="app.js?v=points-guide"></script>
 </body>
 </html>

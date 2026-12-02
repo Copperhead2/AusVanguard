@@ -311,8 +311,23 @@ function milestone(key, kills) {
 }
 function encounterRow(key, kills) {
   const next = encounterMilestones[key].find(([kc]) => kills < kc);
-  return [raidModes[key] ?? key.replaceAll('_', ' '), kills < 0 ? 'Unranked' : kills, milestone(key, kills),
-    next ? next[0].toLocaleString() + ' KC for ' + next[1] + ' points' : 'Maximum reached'];
+  const points = milestone(key, kills);
+  const nextLabel = next
+    ? (next[0] - Math.max(0, kills)).toLocaleString() + ' more KC for +' +
+      (next[1] - points) + ' pts (' + next[0].toLocaleString() + ' KC total)'
+    : 'Maximum reached';
+  return [raidModes[key] ?? key.replaceAll('_', ' '), kills < 0 ? 'Unranked' : kills, points, nextLabel];
+}
+
+for (const [id, keys, awards] of [
+  ['boss-milestone-table', bossKeys, bossAwards],
+  ['raid-milestone-table', raidGroups.flat(), raidAwards]
+]) {
+  const rows = keys.map(key => [
+    raidModes[key] ?? key.replaceAll('_', ' '),
+    ...encounterMilestones[key].map(([kc]) => kc.toLocaleString())
+  ]);
+  table(id, ['Encounter', ...awards.map(points => points + ' pts')], rows);
 }
 
 function bosses(b) {
@@ -438,7 +453,12 @@ function renderCatalogue(id, skilling) {
     filter.add(new Option(s, s));
   }
 
-  root.append(input, filter);
+  const sort = document.createElement('select');
+  sort.setAttribute('aria-label', 'Catalogue sort order');
+  sort.add(new Option('Catalogue order', 'catalogue'));
+  sort.add(new Option('Highest points first', 'points'));
+  sort.onchange = draw;
+  root.append(input, filter, sort);
 
   let out = document.createElement('div');
   out.className = 'scroll';
@@ -457,6 +477,8 @@ function renderCatalogue(id, skilling) {
         unlocked !== null &&
         (filter.value === 'Unlocked' ? earned(r) : !earned(r))
       );
+
+    if (sort.value === 'points') rows.sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0]));
 
     let t = document.createElement('table');
 
@@ -1357,7 +1379,10 @@ async function loadHomeHiscores() {
       row.className = 'player-row';
       addText(row, 'span', 'player-position', String(index + 1).padStart(2, '0'));
       addText(row, 'span', 'player-name', entry.player.displayName);
-      addText(row, 'span', 'player-score', entry.data.level.toLocaleString());
+      const score = addText(row, 'span', 'player-score', entry.data.level.toLocaleString() + ' total');
+      score.append(document.createElement('br'));
+      const xp = entry.data.experience;
+      addText(score, 'small', 'muted', Number.isFinite(xp) && xp >= 0 ? xp.toLocaleString() + ' XP' : 'XP unavailable');
       list.append(row);
     });
     return true;
