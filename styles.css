@@ -1,0 +1,253 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1018;
+  --surface: #171d31;
+  --raised: #282c41;
+  --line: #514331;
+  --control: #a68a56;
+  --text: #f2e8d4;
+  --muted: #c8bda8;
+  --gold: #e2ba70;
+  --ink: #16110b;
+  --success: #b3cb8d;
+  --warning: #f0ac66;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px system-ui;
+}
+
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 24px max(5%, calc((100% - 1100px) / 2));
+}
+
+h1,
+h2,
+h3 {
+  color: var(--gold);
+}
+
+h1 {
+  letter-spacing: 3px;
+  margin: 0;
+}
+
+nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--control);
+}
+
+button {
+  background: var(--gold);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+nav button {
+  background: var(--raised);
+  color: var(--text);
+}
+
+nav button.active {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+input,
+select {
+  background: var(--bg);
+  color: var(--text);
+  max-width: 100%;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+section,
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.grid .panel {
+  margin: 0;
+}
+
+.number {
+  font-size: 32px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td,
+th {
+  text-align: left;
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+}
+
+small,
+.muted {
+  color: var(--muted);
+}
+
+.scroll {
+  overflow: auto;
+}
+
+progress {
+  width: 100%;
+  accent-color: var(--gold);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.good {
+  color: var(--success);
+}
+
+.warn {
+  color: var(--warning);
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.itemicon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+}
+
+.breakdown p {
+  background: var(--bg);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 0;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ticketLink {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 10px;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  text-decoration: none;
+  margin: 4px 0;
+}
+
+.rankIcon {
+  vertical-align: middle;
+  margin-right: 4px;
+  image-rendering: pixelated;
+}
+
+.clanBrand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.clanLogo {
+  width: clamp(76px, 16vw, 144px);
+  height: auto;
+  border-radius: 50%;
+  flex: none;
+}
+
+.clanBrand h1 {
+  font-size: clamp(1.2rem, 5vw, 2rem);
+}
+
+.clanBrand p {
+  margin: 0.45em 0 0;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.ticketLink:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 10px;
+  }
+
+  section {
+    padding: 12px;
+  }
+
+  td,
+  th {
+    padding: 6px;
+  }
+}
+
+@media (max-width: 440px) {
+  .clanBrand {
+    gap: 12px;
+  }
+
+  .clanBrand h1 {
+    letter-spacing: 1px;
+  }
+}
