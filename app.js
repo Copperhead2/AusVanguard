@@ -1,5 +1,16 @@
 const achievementMembershipDays = 90;
 
+const loyaltyTiers = [
+  [0, 'Short Green Guy'],
+  [30, 'Red Topaz'],
+  [60, 'Sapphire'],
+  [achievementMembershipDays, 'Emerald']
+];
+
+function loyaltyFor(days) {
+  return loyaltyTiers.filter(([minimum]) => days !== null && days >= minimum).at(-1)?.[1] ?? 'Unknown';
+}
+
 const $ = id => document.getElementById(id);
 
 const rankNames = {
@@ -609,13 +620,7 @@ function render() {
   let r = $('rank');
   r.replaceChildren();
 
-  let loyalty = days === null ? 'Unknown'
-    : days >= 180 ? 'Emerald'
-    : days >= 120 ? 'Sapphire'
-    : days >= 60 ? 'Red Topaz'
-    : days >= 30 ? 'Jade'
-    : days >= 7 ? 'Opal'
-    : 'Short Green Guy';
+  const loyalty = loyaltyFor(days);
 
   let p = document.createElement('p');
   p.textContent = 'Loyalty: ' + loyalty + ' • ' +
@@ -950,20 +955,7 @@ function memberDays(m) {
   return Number.isFinite(d) && d >= 0 ? d : null;
 }
 
-const loyaltyTiers = [
-  [0, 'Short Green Guy'],
-  [7, 'Opal'],
-  [30, 'Jade'],
-  [60, 'Red Topaz'],
-  [120, 'Sapphire'],
-  [180, 'Emerald']
-];
 
-function loyaltyFor(d) {
-  return d === null
-    ? 'Unknown'
-    : loyaltyTiers.filter(t => d >= t[0]).at(-1)[1];
-}
 
 function tierFor(p, n) {
   return p === null
