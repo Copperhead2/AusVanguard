@@ -975,8 +975,7 @@ function drawRoster() {
 
   rows.sort((a, b) =>
     mode === 'loyalty'
-      ? (memberDays(b) ?? -1) - (memberDays(a) ?? -1) ||
-        memberName(a).localeCompare(memberName(b))
+      ? memberName(a).localeCompare(memberName(b), undefined, { sensitivity: "base" })
       : (score(b) ?? -1) - (score(a) ?? -1) ||
         memberName(a).localeCompare(memberName(b))
   );
