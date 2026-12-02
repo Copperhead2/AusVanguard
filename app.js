@@ -30,120 +30,120 @@ for (const name of [...rankNames.pv, ...rankNames.sk]) {
 
 const catalogue = [
   ["Dragon defender", [12954], 5, "Melee"],
-  ["Broken zombie axe", [28813], 10, "Melee"],
+  ["Broken zombie axe", [28813], 5, "Melee"],
   ["Abyssal whip", [4151], 5, "Melee"],
   ["Dragon boots", [11840], 5, "Melee"],
   ["Blood Moon set", [29022, 29025, 29028, 28997], 15, "Melee"],
-  ["Bandos chestplate", [11832], 20, "Melee"],
-  ["Bandos tassets", [11834], 20, "Melee"],
-  ["Dragon warhammer", [13576], 20, "Melee"],
+  ["Bandos chestplate", [11832], 15, "Melee"],
+  ["Bandos tassets", [11834], 15, "Melee"],
+  ["Dragon warhammer", [13576], 10, "Melee"],
   ["Osmumten\u2019s fang", [26219], 20, "Melee"],
   ["Dragon claws", [13652], 30, "Melee"],
   ["Scythe of vitur", [22325], 100, "Melee"],
   ["Torva full helm (damaged)", [26376], 35, "Melee"],
   ["Torva platebody (damaged)", [26378], 35, "Melee"],
   ["Torva platelegs (damaged)", [26380], 35, "Melee"],
-  ["Avernic defender hilt", [22477], 25, "Melee"],
-  ["Bandos hilt", [11812], 20, "Melee"],
-  ["Saradomin hilt", [11814], 15, "Melee"],
-  ["Basilisk jaw", [24268], 20, "Melee"],
-  ["Primordial crystal", [13231], 20, "Melee"],
-  ["Tanzanite fang", [12922], 10, "Ranged"],
-  ["Enhanced crystal weapon seed", [25859], 25, "Ranged"],
-  ["Crystal armour seed", [23956], 10, "Ranged"],
-  ["Armadyl crossbow", [11785], 15, "Ranged"],
+  ["Avernic defender hilt", [22477], 30, "Melee"],
+  ["Bandos hilt", [11812], 15, "Melee"],
+  ["Saradomin hilt", [11814], 10, "Melee"],
+  ["Basilisk jaw", [24268], 10, "Melee"],
+  ["Primordial crystal", [13231], 5, "Melee"],
+  ["Tanzanite fang", [12922], 15, "Ranged"],
+  ["Enhanced crystal weapon seed", [25859], 35, "Ranged"],
+  ["Crystal armour seed", [23956], 20, "Ranged"],
+  ["Armadyl crossbow", [11785], 10, "Ranged"],
   ["Dragon hunter crossbow", [21012], 25, "Ranged"],
   ["Twisted bow", [20997], 100, "Ranged"],
   ["Masori mask", [27226], 30, "Ranged"],
   ["Masori body", [27229], 35, "Ranged"],
   ["Masori chaps", [27232], 35, "Ranged"],
-  ["Zaryte vambraces", [26235], 35, "Ranged"],
-  ["Nihil horn", [26372], 35, "Ranged"],
+  ["Zaryte vambraces", [26235], 40, "Ranged"],
+  ["Nihil horn", [26372], 40, "Ranged"],
   ["Infinity boots", [6920], 10, "Magic"],
   ["Blue Moon set", [29013, 29016, 29019, 28988], 15, "Magic"],
   ["Ahrim set", [4708, 4710, 4712, 4714], 10, "Magic"],
-  ["Magic fang", [12932], 10, "Magic"],
-  ["Eternal crystal", [13227], 20, "Magic"],
-  ["Sanguinesti staff", [22323], 25, "Magic"],
+  ["Magic fang", [12932], 15, "Magic"],
+  ["Eternal crystal", [13227], 5, "Magic"],
+  ["Sanguinesti staff", [22323], 30, "Magic"],
   ["Ancestral hat", [21018], 30, "Magic"],
   ["Ancestral robe top", [21021], 35, "Magic"],
   ["Ancestral robe bottom", [21024], 35, "Magic"],
   ["Tumeken\u2019s shadow", [27277], 100, "Magic"],
   ["Kodai insignia", [21043], 35, "Magic"],
-  ["Nightmare staff", [24422], 20, "Magic"],
+  ["Nightmare staff", [24422], 40, "Magic"],
   ["Elidinis\u2019 ward", [25985], 15, "Magic"],
   ["Berserker ring", [6737], 5, "Utility"],
   ["Archers ring", [6733], 5, "Utility"],
   ["Seers ring", [6731], 5, "Utility"],
-  ["Fire cape", [6570], 5, "Utility"],
+  ["Fire cape", [6570], 15, "Utility"],
   ["Infernal cape", [21295], 100, "Utility"],
-  ["Lightbearer", [25975], 20, "Utility"],
+  ["Lightbearer", [25975], 10, "Utility"],
   ["Black mask (10)", [8901], 5, "Utility"],
-  ["Elysian sigil", [12819], 75, "Utility"],
-  ["Arcane sigil", [12827], 30, "Utility"],
-  ["Spectral sigil", [12823], 25, "Utility"],
-  ["Dragon axe", [6739], 15, "Skilling"],
-  ["Dragon pickaxe", [11920], 15, "Skilling"],
-  ["Dragon harpoon", [21028], 15, "Skilling"],
-  ["Tome of fire", [20716], 15, "Skilling"],
-  ["Tome of water", [25576], 15, "Skilling"],
-  ["Tackle box", [25580], 10, "Skilling"],
-  ["Fish barrel", [25582], 10, "Skilling"],
+  ["Elysian sigil", [12819], 45, "Utility"],
+  ["Arcane sigil", [12827], 20, "Utility"],
+  ["Spectral sigil", [12823], 15, "Utility"],
+  ["Dragon axe", [6739], 5, "Skilling"],
+  ["Dragon pickaxe", [11920], 10, "Skilling"],
+  ["Dragon harpoon", [21028], 10, "Skilling"],
+  ["Tome of fire", [20716], 5, "Skilling"],
+  ["Tome of water", [25576], 10, "Skilling"],
+  ["Tackle box", [25580], 15, "Skilling"],
+  ["Fish barrel", [25582], 15, "Skilling"],
   ["Herb sack", [13226], 10, "Skilling"],
   ["Seed box", [13639], 10, "Skilling"],
   ["Pyromancer outfit", [20704, 20706, 20708, 20710], 10, "Skilling"],
-  ["Rogue outfit", [5553, 5554, 5555, 5556, 5557], 10, "Skilling"],
+  ["Rogue outfit", [5553, 5554, 5555, 5556, 5557], 15, "Skilling"],
   ["Farmer outfit", [13646, 13642, 13640, 13644], 10, "Skilling"],
   ["Angler outfit", [13258, 13259, 13260, 13261], 10, "Skilling"],
   ["Prospector outfit", [12013, 12014, 12015, 12016], 10, "Skilling"],
   ["Lumberjack outfit", [10933, 10939, 10940, 10941], 10, "Skilling"],
-  ["Abyssal needle", [26813], 10, "Skilling"],
-  ["Imcando hammer", [25644], 10, "Skilling"],
-  ["Abyssal bludgeon components", [13274, 13275, 13276], 15, "Melee"],
-  ["Zamorakian spear", [11824], 15, "Melee"],
-  ["Dragon hunter lance component (hydra claw)", [22966], 20, "Melee"],
-  ["Noxious halberd components", [29790, 29792, 29794], 20, "Melee"],
+  ["Abyssal needle", [26813], 15, "Skilling"],
+  ["Imcando hammer", [25644], 15, "Skilling"],
+  ["Abyssal bludgeon components", [13274, 13275, 13276], 10, "Melee"],
+  ["Zamorakian spear", [11824], 10, "Melee"],
+  ["Dragon hunter lance component (hydra claw)", [22966], 25, "Melee"],
+  ["Noxious halberd components", [29790, 29792, 29794], 25, "Melee"],
   ["Eclipse Moon set", [29000, 29004, 29007, 29010], 15, "Ranged"],
   ["Venator shard", [27614], 5, "Ranged"],
-  ["Virtus mask", [26241], 20, "Magic"],
-  ["Virtus robe top", [26243], 25, "Magic"],
-  ["Virtus robe bottom", [26245], 25, "Magic"],
-  ["Pegasian crystal", [13229], 20, "Ranged"],
-  ["Dexterous prayer scroll", [21034], 15, "Utility"],
-  ["Arcane prayer scroll", [21079], 15, "Utility"],
+  ["Virtus mask", [26241], 30, "Magic"],
+  ["Virtus robe top", [26243], 35, "Magic"],
+  ["Virtus robe bottom", [26245], 35, "Magic"],
+  ["Pegasian crystal", [13229], 5, "Ranged"],
+  ["Dexterous prayer scroll", [21034], 25, "Utility"],
+  ["Arcane prayer scroll", [21079], 25, "Utility"],
   ["Deadeye prayer scroll", [30626], 10, "Utility"],
   ["Mystic vigour prayer scroll", [30627], 10, "Utility"],
-  ["Abyssal lantern", [26822], 10, "Skilling"],
+  ["Abyssal lantern", [26822], 15, "Skilling"],
   ["Huntsman\u2019s kit", [29309], 10, "Skilling"],
-  ["Golden tench", [22840], 10, "Skilling"],
-  ["Rock golem", [13321], 25, "Skilling"],
-  ["Beaver", [13322], 25, "Skilling"],
-  ["Heron", [13320], 25, "Skilling"],
-  ["Giant squirrel", [20659], 25, "Skilling"],
-  ["Tangleroot", [20661], 25, "Skilling"],
-  ["Rocky", [20663], 25, "Skilling"],
-  ["Rift guardian", [20665], 25, "Skilling"],
-  ["Phoenix", [20693], 25, "Skilling"],
-  ["Herbi", [21509], 25, "Skilling"],
+  ["Golden tench", [22840], 15, "Skilling"],
+  ["Rock golem", [13321], 20, "Skilling"],
+  ["Beaver", [13322], 20, "Skilling"],
+  ["Heron", [13320], 20, "Skilling"],
+  ["Giant squirrel", [20659], 20, "Skilling"],
+  ["Tangleroot", [20661], 20, "Skilling"],
+  ["Rocky", [20663], 20, "Skilling"],
+  ["Rift guardian", [20665], 20, "Skilling"],
+  ["Phoenix", [20693], 20, "Skilling"],
+  ["Herbi", [21509], 20, "Skilling"],
   ["Elder maul", [21003], 30, "Melee"],
-  ["Inquisitor\u2019s mace", [24417], 35, "Melee"],
+  ["Inquisitor\u2019s mace", [24417], 45, "Melee"],
   ["Inquisitor\u2019s great helm", [24419], 25, "Melee"],
   ["Inquisitor\u2019s hauberk", [24420], 25, "Melee"],
   ["Inquisitor\u2019s plateskirt", [24421], 25, "Melee"],
-  ["Twisted buckler", [21000], 20, "Ranged"],
-  ["Occult necklace", [12002], 15, "Magic"],
+  ["Twisted buckler", [21000], 25, "Ranged"],
+  ["Occult necklace", [12002], 10, "Magic"],
   ["Uncharged trident", [11908], 5, "Magic"],
   ["Harmonised orb", [24511], 50, "Magic"],
   ["Volatile orb", [24514], 35, "Magic"],
   ["Eldritch orb", [24517], 35, "Magic"],
-  ["Justiciar set", [22326, 22327, 22328], 30, "Utility"],
-  ["Hydra leather", [22983], 20, "Utility"],
+  ["Justiciar set", [22326, 22327, 22328], 50, "Utility"],
+  ["Hydra leather", [22983], 25, "Utility"],
   ["Uncut zenyte", [19496], 15, "Utility"],
   ["Tormented synapse", [29580], 25, "Utility"],
   ["Dragon hunter wand", [30070], 20, "Magic"],
   ["Tome of earth (empty)", [30066], 15, "Skilling"],
   ["Dragon sword", [21009], 5, "Melee"],
-  ["Kraken tentacle", [12004], 10, "Melee"]
+  ["Kraken tentacle", [12004], 5, "Melee"]
 ];
 
 const skills = 'agility herblore thieving crafting fletching mining smithing fishing cooking firemaking woodcutting farming runecrafting hunter construction sailing'.split(' ');
@@ -263,13 +263,17 @@ const raidGroups = [
   ["tombs_of_amascut", "tombs_of_amascut_expert"]
 ];
 
+// Preserve the gear checklist used for the TzKal review when item points change.
+const tzkalGearIds = new Set([13652, 22325, 26376, 26378, 26380, 20997, 27226, 27229, 27232, 26235, 26372, 21018, 21021, 21024, 27277, 21043, 21003, 24417, 24511, 24514, 24517]);
+
 const bossAwards = [2, 5, 10, 15, 25, 40, 50];
 const raidAwards = [5, 10, 20, 30, 50, 75, 100];
 const bossBands = [
-  [[100, 200, 500, 1000, 2000, 5000, 10000], 'barrows_chests giant_mole kraken sarachnis scurrius thermonuclear_smoke_devil dagannoth_prime dagannoth_rex dagannoth_supreme'],
-  [[50, 100, 250, 500, 1000, 2500, 5000], 'amoxliatl araxxor artio callisto calvarion cerberus kril_tsutsaroth kreearra commander_zilyana general_graardor king_black_dragon moons_of_peril phantom_muspah spindel the_gauntlet the_royal_titans tormented_demons venenatis vetion vorkath zulrah'],
-  [[25, 50, 125, 250, 500, 1250, 2500], 'abyssal_sire alchemical_hydra the_corrupted_gauntlet duke_sucellus the_hueycoatl the_leviathan vardorvis the_whisperer'],
-  [[10, 25, 75, 150, 300, 750, 1500], 'corporeal_beast nex the_nightmare phosanis_nightmare']
+  [[100, 200, 500, 1000, 2000, 5000, 10000], 'barrows_chests giant_mole kraken sarachnis scurrius thermonuclear_smoke_devil dagannoth_prime dagannoth_rex dagannoth_supreme king_black_dragon'],
+  [[50, 100, 250, 500, 1000, 2500, 5000], 'amoxliatl artio callisto calvarion cerberus kril_tsutsaroth kreearra commander_zilyana general_graardor moons_of_peril spindel tormented_demons venenatis vetion'],
+  [[25, 50, 125, 250, 500, 1250, 2500], 'corporeal_beast abyssal_sire alchemical_hydra araxxor duke_sucellus the_hueycoatl phantom_muspah the_gauntlet the_royal_titans vorkath zulrah'],
+  [[10, 25, 75, 150, 300, 750, 1500], 'nex the_nightmare the_corrupted_gauntlet the_leviathan vardorvis the_whisperer'],
+  [[5, 15, 50, 100, 200, 500, 1000], 'phosanis_nightmare']
 ];
 const raidModes = {
   chambers_of_xeric: 'Chambers of Xeric (Normal)',
@@ -279,15 +283,17 @@ const raidModes = {
   tombs_of_amascut: 'Tombs of Amascut (Normal)',
   tombs_of_amascut_expert: 'Tombs of Amascut (Expert Mode)'
 };
-const normalRaid = [10, 25, 50, 100, 250, 500, 1000];
-const advancedRaid = [5, 15, 30, 60, 150, 300, 600];
-const hardTob = [5, 10, 20, 40, 100, 200, 400];
+const raidMilestones = {
+  chambers_of_xeric: [10, 25, 50, 100, 250, 500, 1000],
+  chambers_of_xeric_challenge_mode: [5, 15, 30, 60, 150, 300, 600],
+  theatre_of_blood: [5, 15, 35, 75, 175, 350, 750],
+  theatre_of_blood_hard_mode: [5, 10, 20, 40, 100, 200, 400],
+  tombs_of_amascut: [10, 25, 60, 120, 300, 600, 1200],
+  tombs_of_amascut_expert: [5, 15, 35, 70, 175, 350, 700]
+};
 const encounterMilestones = Object.fromEntries([
   ...bossBands.flatMap(([kills, keys]) => keys.split(' ').map(key => [key, kills.map((kc, i) => [kc, bossAwards[i]])])),
-  ...raidGroups.flatMap(([normal, advanced]) => [
-    [normal, normalRaid.map((kc, i) => [kc, raidAwards[i]])],
-    [advanced, (advanced === 'theatre_of_blood_hard_mode' ? hardTob : advancedRaid).map((kc, i) => [kc, raidAwards[i]])]
-  ])
+  ...Object.entries(raidMilestones).map(([key, kills]) => [key, kills.map((kc, i) => [kc, raidAwards[i]])])
 ]);
 function milestone(key, kills) {
   return encounterMilestones[key].reduce((points, [kc, award]) => kills >= kc ? award : points, 0);
@@ -691,7 +697,7 @@ function render() {
       (unlocked === null
         ? 'Unknown'
         : catalogue.filter(r =>
-          r[3] === style && r[2] >= 30 && earned(r)
+          r[3] === style && tzkalGearIds.has(r[1][0]) && earned(r)
         ).length + ' / 3 proposed minimum')
     )
   ]) {
@@ -923,7 +929,7 @@ let rosterBusy = false;
 let scanBusy = false;
 let stopScan = false;
 
-const cacheKey = 'ausvanguard-kc-milestones-scores';
+const cacheKey = 'ausvanguard-mechanics-scoring-v1';
 let scoreCache = {};
 
 try {
