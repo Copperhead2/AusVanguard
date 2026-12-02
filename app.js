@@ -341,36 +341,49 @@ let skillLog = null;
 
 const pages = {
   home: 'Home',
-  calculator: 'Rank calculator',
+  clan: 'The clan',
+  calculator: 'Ranks',
   pvm: 'PvM catalogue',
   skilling: 'Skilling catalogue',
   requirements: 'Rank requirements',
-  leaderboard: 'Clan leaderboard',
+  leaderboard: 'Leaderboard',
+  collection: 'Collection log',
+  achievements: 'Achievements',
+  events: 'Events',
   help: 'Help & sync'
 };
 
 function page(id) {
-  for (const k in pages) {
-    $(k).hidden = k !== id;
-    $('nav-' + k).classList.toggle('active', k === id);
+  if (!Object.hasOwn(pages, id)) id = 'home';
+
+  if (location.hash !== '#' + id) {
+    location.hash = id;
+    return;
   }
 
+  for (const key in pages) {
+    $(key).hidden = key !== id;
+  }
+
+  for (const link of $('nav').querySelectorAll('a')) {
+    const active = link.hash === '#' + id;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+
+  document.title = pages[id] + ' | AusVanguard';
   window.scrollTo(0, 0);
-
-  if (id === 'leaderboard' && !roster.length) {
-    loadRoster();
-  }
+  if (id === 'leaderboard' && !roster.length) loadRoster();
+  if (['home', 'achievements', 'events'].includes(id)) loadDashboard();
 }
 
-for (const [k, v] of Object.entries(pages)) {
-  let b = document.createElement('button');
-  b.id = 'nav-' + k;
-  b.textContent = v;
-  b.onclick = () => page(k);
-  $('nav').append(b);
+for (const id of ['home', 'clan', 'calculator', 'leaderboard', 'events', 'help']) {
+  const link = document.createElement('a');
+  link.href = '#' + id;
+  link.textContent = pages[id];
+  $('nav').append(link);
 }
-
-page('home');
 
 function earned(r) {
   return unlocked !== null && r[1].every(id => unlocked.has(id));
@@ -669,6 +682,7 @@ function render() {
   }
 
   r.append(check);
+  renderPlayerCards();
 }
 
 render();
@@ -1224,3 +1238,203 @@ $('clearScores').onclick = () => {
     drawRoster();
   }
 };
+
+window.addEventListener('hashchange', () => {
+  page(location.hash.slice(1));
+});
+
+for (const form of document.querySelectorAll('[data-player-search]')) {
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (busy) return;
+    const name = new FormData(form).get('rsn').trim();
+    if (!name) return;
+    page('calculator');
+    $('rsn').value = name;
+    $('form').requestSubmit();
+  });
+}
+
+
+const clanApi = 'https://api.wiseoldman.net/v2/groups/24850';
+let dashboardLoading = false;
+let dashboardUpdatedAt = 0;
+
+function setListMessage(id, message) {
+  const list = $(id);
+  const item = document.createElement('li');
+  item.className = 'activity-meta';
+  item.textContent = message;
+  list.replaceChildren(item);
+}
+
+function addText(parent, tag, className, text) {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+
+function formatClanDate(value) {
+  const date = new Date(value);
+  if (!value || !Number.isFinite(date.getTime())) return 'Date unavailable';
+  return date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function renderPlayerCards() {
+  const hasAccount = checkedRSN.length > 0;
+  const account = hasAccount ? checkedRSN : 'No player checked';
+  const pvm = logScore === null || bossScore === null ? 'unavailable' :
+    (logScore + bossScore + (caScore ?? 0)) + (caScore === null ? ' (CA pending)' : '');
+  const skilling = levelScore === null || skillLog === null ? 'unavailable' : levelScore + skillLog;
+
+  show('home-rank-summary', hasAccount ? account + ' · PvM: ' + pvm + ' · Skilling: ' + skilling :
+    'Look up your RuneScape name to check your progression.');
+
+  if (unlocked === null) {
+    const message = hasAccount ? 'Collection log data is unavailable for ' + account + '. Check the calculator for details.' :
+      'Look up an account to view its synced catalogue unlocks.';
+    show('home-collection-status', message);
+    show('collection-account', message);
+    setListMessage('home-unlocks', hasAccount ? 'No synced unlocks available.' : 'No player checked yet.');
+    $('collection-unlocks').replaceChildren();
+    return;
+  }
+
+  const items = catalogue.filter(earned);
+  const summary = account + ' · Collection log: ' + $('total').textContent + ' · ' + items.length + ' catalogue unlocks';
+  show('home-collection-status', summary + '. Listed by catalogue order, not drop date.');
+  show('collection-account', summary);
+
+  for (const [id, limit] of [['home-unlocks', 3], ['collection-unlocks', items.length]]) {
+    const list = $(id);
+    list.replaceChildren();
+    if (!items.length) {
+      setListMessage(id, 'No complete catalogue unlocks found in this account’s synced data.');
+      continue;
+    }
+    for (const item of items.slice(0, limit)) {
+      const row = document.createElement('li');
+      addText(row, 'span', 'item-category', item[3]);
+      addText(row, 'strong', '', item[0]);
+      addText(row, 'span', 'activity-meta', account + ' · ' + item[2] + ' clan points');
+      list.append(row);
+    }
+  }
+}
+
+async function loadHomeHiscores() {
+  try {
+    const response = await get(clanApi + '/hiscores?metric=overall');
+    if (!Array.isArray(response)) throw Error('Invalid hiscores response');
+    const entries = response.filter(entry => entry.player?.displayName &&
+      Number.isInteger(entry.data?.level) && entry.data.level > 0);
+    entries.sort((a, b) => b.data.level - a.data.level ||
+      (Number(b.data.experience) || 0) - (Number(a.data.experience) || 0) ||
+      a.player.displayName.localeCompare(b.player.displayName));
+    const list = $('home-leaderboard');
+    list.replaceChildren();
+    if (!entries.length) setListMessage('home-leaderboard', 'No synced total-level data is available.');
+    entries.slice(0, 8).forEach((entry, index) => {
+      const row = document.createElement('li');
+      row.className = 'player-row';
+      addText(row, 'span', 'player-position', String(index + 1).padStart(2, '0'));
+      addText(row, 'span', 'player-name', entry.player.displayName);
+      addText(row, 'span', 'player-score', entry.data.level.toLocaleString());
+      list.append(row);
+    });
+    return true;
+  } catch (error) {
+    setListMessage('home-leaderboard', 'Could not load clan standings. Use Refresh clan data to retry.');
+    return false;
+  }
+}
+
+async function loadHomeAchievements() {
+  try {
+    const response = await get(clanApi + '/achievements?limit=20');
+    if (!Array.isArray(response)) throw Error('Invalid achievements response');
+    const entries = response.filter(entry => typeof entry.name === 'string' && entry.player?.displayName);
+    entries.sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0));
+    for (const [id, limit] of [['home-achievements', 3], ['clan-achievements', 20]]) {
+      const list = $(id);
+      list.replaceChildren();
+      if (!entries.length) setListMessage(id, 'No clan achievements returned by Wise Old Man.');
+      for (const entry of entries.slice(0, limit)) {
+        const row = document.createElement('li');
+        addText(row, 'span', 'item-category', String(entry.metric || 'Achievement').replaceAll('_', ' '));
+        addText(row, 'strong', '', entry.name);
+        addText(row, 'span', 'activity-meta', entry.player.displayName + ' · ' + formatClanDate(entry.createdAt));
+        list.append(row);
+      }
+    }
+    return true;
+  } catch (error) {
+    for (const id of ['home-achievements', 'clan-achievements']) {
+      setListMessage(id, 'Could not load clan achievements. Use Refresh clan data on Home to retry.');
+    }
+    return false;
+  }
+}
+
+async function loadHomeCompetitions() {
+  try {
+    const response = await get(clanApi + '/competitions?limit=20');
+    if (!Array.isArray(response)) throw Error('Invalid competitions response');
+    const now = Date.now();
+    const entries = response.filter(entry => typeof entry.title === 'string' &&
+      Number.isFinite(Date.parse(entry.startsAt)) && Date.parse(entry.endsAt) > now);
+    entries.sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
+    for (const [id, limit] of [['home-events', 2], ['clan-events', entries.length]]) {
+      const list = $(id);
+      list.replaceChildren();
+      if (!entries.length) setListMessage(id,
+        'No active or upcoming competitions returned by Wise Old Man. Check Discord for other clan events.');
+      for (const entry of entries.slice(0, limit)) {
+        const row = document.createElement('li');
+        addText(row, 'span', 'item-category', Date.parse(entry.startsAt) <= now ? 'Active competition' : 'Upcoming competition');
+        addText(row, 'strong', '', entry.title);
+        addText(row, 'span', 'activity-meta', 'Starts: ' + formatClanDate(entry.startsAt));
+        addText(row, 'span', 'activity-meta', 'Ends: ' + formatClanDate(entry.endsAt));
+        if (id === 'clan-events' && Number.isInteger(entry.id) && entry.id > 0) {
+          const link = addText(row, 'a', '', 'View competition on Wise Old Man');
+          link.href = 'https://wiseoldman.net/competitions/' + entry.id;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+        list.append(row);
+      }
+    }
+    return true;
+  } catch (error) {
+    for (const id of ['home-events', 'clan-events']) {
+      setListMessage(id, 'Could not load competitions. Check Discord or use Refresh clan data on Home to retry.');
+    }
+    return false;
+  }
+}
+
+async function loadDashboard(force = false) {
+  if (dashboardLoading || (!force && Date.now() - dashboardUpdatedAt < 300000)) return;
+  dashboardLoading = true;
+  $('refresh-dashboard').disabled = true;
+  show('dashboard-status', 'Loading clan data from Wise Old Man…');
+  try {
+    const results = await Promise.allSettled([
+      loadHomeHiscores(), loadHomeAchievements(), loadHomeCompetitions()
+    ]);
+    const complete = results.every(result => result.status === 'fulfilled' && result.value === true);
+    dashboardUpdatedAt = Date.now();
+    show('dashboard-status', complete ?
+      'Fetched at ' + formatClanDate(dashboardUpdatedAt) + '. Player stats reflect their last Wise Old Man sync.' :
+      'Some clan data could not be loaded. Available results are shown; use Refresh clan data to retry.');
+  } finally {
+    dashboardLoading = false;
+    $('refresh-dashboard').disabled = false;
+  }
+}
+
+$('refresh-dashboard').addEventListener('click', () => loadDashboard(true));
+
+page(location.hash.slice(1) || 'home');

@@ -1,45 +1,94 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AusVanguard V10.2</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AusVanguard | Clan progression</title>
 
-<body>
-  <header>
-    <div class="clanBrand">
-      <img
-        class="clanLogo"
-        src="assets/ausvanguard-logo.png"
-        alt=""
-        width="384"
-        height="384"
-      >
-      <div>
-        <h1>AUSVANGUARD</h1>
-        <p>Earn your rank. Forge your legacy.</p>
-      </div>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+
+  <body>
+    <div class="side-art side-art-left" aria-hidden="true">
+      <img src="assets/player.png" alt="">
     </div>
 
-    <nav id="nav"></nav>
-  </header>
+    <div class="side-art side-art-right" aria-hidden="true">
+      <img src="assets/vorkath.png" alt="">
+    </div>
 
-  <main>
-    <section id="home">
-      <h2>Clan progression</h2>
-      <p>
-        Earn recognition through loyalty, collection log unlocks and
-        skilling milestones. Purchased equipment does not count.
-      </p>
-      <button onclick="page('calculator')">Check your progression</button>
-      <p class="warn">
-        V10.2 preview — draft catalogue and thresholds; no promotions certified.
-      </p>
-    </section>
+    <header class="site-header">
+  <div class="container header-content">
+    <a class="brand" href="#home" aria-label="AusVanguard home">
+      <img class="brand-logo" src="assets/ausvanguard-logo.png" alt="" width="72" height="72">
+      <span class="brand-name">AusVanguard</span>
+    </a>
+    <nav id="nav" class="navigation" aria-label="Main navigation"></nav>
+    <a class="discord-preview" href="https://discord.gg/eqjFrHFmU" target="_blank" rel="noopener noreferrer">Join Discord</a>
+  </div>
+</header>
 
-    <div id="calculator" hidden>
+    <main class="container">
+<div id="home" class="dashboard">
+<section class="dashboard-intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Old School RuneScape Clan</p>
+            <h1 id="page-title">AusVanguard</h1>
+            <p class="dashboard-tagline">Earn your rank. Forge your legacy.</p>
+          </div>
+
+          <img
+          class="dashboard-logo"
+          src="assets/ausvanguard-logo.png"
+          alt="">
+
+          <form class="dashboard-tools" data-player-search>
+            <label class="visually-hidden" for="home-rsn">RuneScape name</label>
+<input class="search-preview" id="home-rsn" name="rsn" maxlength="12" required placeholder="Find a clan member">
+<button class="search-submit" type="submit">Look up</button>
+            <a class="discord-preview" href="https://discord.gg/eqjFrHFmU" target="_blank" rel="noopener noreferrer">Join Discord</a>
+</form>
+        </section>
+<div class="dashboard-status"><p class="widget-description" id="dashboard-status" role="status">Loading clan data…</p><button type="button" id="refresh-dashboard">Refresh clan data</button></div>
+<div class="dashboard-grid">
+  <a class="widget leaderboard-widget" href="#leaderboard" aria-labelledby="leaderboard-title">
+    <div class="widget-heading"><h2 id="leaderboard-title">Clan leaderboard</h2><span class="widget-label">Total level · WOM</span></div>
+    <p class="widget-description">Highest synced total levels in the clan.</p>
+    <ol class="player-list" id="home-leaderboard"><li class="widget-description">Loading clan standings…</li></ol>
+    <div class="widget-footer">Full clan leaderboard</div>
+  </a>
+  <a class="widget collection-widget" href="#collection" aria-labelledby="collection-title">
+    <div class="widget-heading"><h2 id="collection-title">Collection log</h2><span class="widget-label">Synced unlocks</span></div>
+    <p class="widget-description" id="home-collection-status">Look up a player to see their synced unlocks. This is account data, not a recent-drop feed.</p>
+    <ul class="activity-list" id="home-unlocks"><li><span class="activity-meta">No player checked yet.</span></li></ul>
+    <span class="widget-action">View collection log <span aria-hidden="true">↗</span></span>
+  </a>
+  <a class="widget achievements-widget" href="#achievements" aria-labelledby="achievements-title">
+    <div class="widget-heading"><h2 id="achievements-title">Achievements</h2><span class="widget-label">Wise Old Man</span></div>
+    <ul class="activity-list" id="home-achievements"><li><span class="activity-meta">Loading achievements…</span></li></ul>
+  </a>
+  <a class="widget rank-widget" href="#calculator" aria-labelledby="rank-title">
+    <p class="eyebrow">Your next milestone</p><h2 id="rank-title">Rank progression</h2>
+    <p class="widget-description" id="home-rank-summary">Look up your RuneScape name to check your progression.</p>
+    <span class="widget-action">View rank calculator <span aria-hidden="true">↗</span></span>
+  </a>
+  <a class="widget request-widget" href="#calculator" aria-labelledby="request-title">
+    <h2 id="request-title">Ready to rank up?</h2><p>Check your account and the requirements before submitting a request for staff review.</p>
+    <span class="widget-action">Prepare a rank request <span aria-hidden="true">↗</span></span>
+  </a>
+  <a class="widget event-widget" href="#events" aria-labelledby="event-title">
+    <span class="event-label">Wise Old Man competitions</span><p class="event-category">Active and upcoming</p>
+    <h2 id="event-title">Clan competitions</h2>
+    <ul class="activity-list" id="home-events"><li><span class="activity-meta">Loading competitions…</span></li></ul>
+    <span class="widget-action">Competition details <span aria-hidden="true">↗</span></span>
+  </a>
+</div>
+</div>
+
+<div id="calculator" class="tool-view" hidden>
       <section>
         <form id="form">
           <label for="rsn">RuneScape name</label>
@@ -149,17 +198,17 @@
       </section>
     </div>
 
-    <section id="pvm" hidden>
+    <section id="pvm" class="tool-view" hidden>
       <h2>PvM catalogue</h2>
       <div id="pvmList"></div>
     </section>
 
-    <section id="skilling" hidden>
+    <section id="skilling" class="tool-view" hidden>
       <h2>Skilling catalogue</h2>
       <div id="skillingList"></div>
     </section>
 
-    <section id="requirements" hidden>
+    <section id="requirements" class="tool-view" hidden>
       <h2>Rank requirements</h2>
       <p>
         Loyalty: Short Green Guy (0 days), Opal (7), Jade (30),
@@ -188,7 +237,7 @@
       </p>
     </section>
 
-    <section id="leaderboard" hidden>
+    <section id="leaderboard" class="tool-view" hidden>
       <h2>Clan leaderboard &amp; loyalty tracker</h2>
       <p class="warn">
         Shared leaderboard verification is pending.
@@ -235,7 +284,7 @@
       <div id="boardRows" class="scroll"></div>
     </section>
 
-    <section id="help" hidden>
+    <section id="help" class="tool-view" hidden>
       <h2>Help &amp; sync</h2>
       <p>
         Install TempleOSRS from RuneLite Plugin Hub, log in and sync your
@@ -250,10 +299,41 @@
         No automatic Discord submission.
       </p>
     </section>
-  </main>
+  
+<section id="clan" class="tool-view" hidden>
+  <h2>The clan</h2>
+  <p>AusVanguard is an Old School RuneScape clan. Find the community and current announcements in Discord.</p>
+  <p>This website brings together clan progression, rank requirements and the member roster.</p>
+  <a class="ticketLink" href="https://discord.gg/eqjFrHFmU" target="_blank" rel="noopener noreferrer">Join the clan Discord</a>
+  <p><a href="#requirements">View rank requirements</a></p>
+</section>
 
-  <footer>AusVanguard • V10.2 preview • Read-only public data</footer>
+<section id="collection" class="tool-view" hidden>
+<h2>Collection log</h2>
+<p id="collection-account" role="status">Look up an account to view its synced catalogue unlocks.</p>
+<div class="tool-links"><a class="ticketLink" href="#calculator">Look up an account</a><a class="ticketLink" href="#pvm">PvM catalogue</a><a class="ticketLink" href="#skilling">Skilling catalogue</a></div>
+<p class="muted">These are owned catalogue items from the account's last sync. They are not ordered by drop date. A live Discord drop feed is not connected.</p>
+<ul id="collection-unlocks" class="activity-list"></ul>
+</section>
 
+<section id="achievements" class="tool-view" hidden>
+<h2>Clan achievements</h2><p class="muted">Skill and kill-count milestones recorded by Wise Old Man. This does not include every notification posted to Discord. Dates are shown in your local time.</p>
+<ul id="clan-achievements" class="activity-list"><li>Loading achievements…</li></ul>
+</section>
+
+<section id="events" class="tool-view" hidden>
+<h2>Clan competitions</h2><p class="muted">Active and upcoming competitions registered to the clan on Wise Old Man. Dates are shown in your local time. Zezima-only and other Discord events are not connected.</p>
+<ul id="clan-events" class="activity-list"><li>Loading competitions…</li></ul>
+<a class="ticketLink" href="https://discord.gg/eqjFrHFmU" target="_blank" rel="noopener noreferrer">Check other events in Discord</a>
+</section>
+
+</main>
+
+    <footer class="preview-notice">
+      <div class="container">
+        AusVanguard · Draft progression scores require staff approval.
+      </div>
+    </footer>
   <script src="app.js"></script>
 </body>
 </html>
