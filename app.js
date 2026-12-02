@@ -261,12 +261,39 @@ const raidGroups = [
   ["tombs_of_amascut", "tombs_of_amascut_expert"]
 ];
 
-function milestone(k, raid) {
-  let tiers = raid
-    ? [[10, 5], [25, 10], [50, 20], [100, 30], [250, 50], [500, 75], [1000, 100]]
-    : [[50, 2], [100, 5], [250, 10], [500, 15], [1000, 25], [2500, 40], [5000, 50]];
-
-  return tiers.reduce((p, t) => k >= t[0] ? t[1] : p, 0);
+const bossAwards = [2, 5, 10, 15, 25, 40, 50];
+const raidAwards = [5, 10, 20, 30, 50, 75, 100];
+const bossBands = [
+  [[100, 200, 500, 1000, 2000, 5000, 10000], 'barrows_chests giant_mole kraken sarachnis scurrius thermonuclear_smoke_devil dagannoth_prime dagannoth_rex dagannoth_supreme'],
+  [[50, 100, 250, 500, 1000, 2500, 5000], 'amoxliatl araxxor artio callisto calvarion cerberus kril_tsutsaroth kreearra commander_zilyana general_graardor king_black_dragon moons_of_peril phantom_muspah spindel the_gauntlet the_royal_titans tormented_demons venenatis vetion vorkath zulrah'],
+  [[25, 50, 125, 250, 500, 1250, 2500], 'abyssal_sire alchemical_hydra the_corrupted_gauntlet duke_sucellus the_hueycoatl the_leviathan vardorvis the_whisperer'],
+  [[10, 25, 75, 150, 300, 750, 1500], 'corporeal_beast nex the_nightmare phosanis_nightmare']
+];
+const raidModes = {
+  chambers_of_xeric: 'Chambers of Xeric (Normal)',
+  chambers_of_xeric_challenge_mode: 'Chambers of Xeric (Challenge Mode)',
+  theatre_of_blood: 'Theatre of Blood (Normal)',
+  theatre_of_blood_hard_mode: 'Theatre of Blood (Hard Mode)',
+  tombs_of_amascut: 'Tombs of Amascut (Normal)',
+  tombs_of_amascut_expert: 'Tombs of Amascut (Expert Mode)'
+};
+const normalRaid = [10, 25, 50, 100, 250, 500, 1000];
+const advancedRaid = [5, 15, 30, 60, 150, 300, 600];
+const hardTob = [5, 10, 20, 40, 100, 200, 400];
+const encounterMilestones = Object.fromEntries([
+  ...bossBands.flatMap(([kills, keys]) => keys.split(' ').map(key => [key, kills.map((kc, i) => [kc, bossAwards[i]])])),
+  ...raidGroups.flatMap(([normal, advanced]) => [
+    [normal, normalRaid.map((kc, i) => [kc, raidAwards[i]])],
+    [advanced, (advanced === 'theatre_of_blood_hard_mode' ? hardTob : advancedRaid).map((kc, i) => [kc, raidAwards[i]])]
+  ])
+]);
+function milestone(key, kills) {
+  return encounterMilestones[key].reduce((points, [kc, award]) => kills >= kc ? award : points, 0);
+}
+function encounterRow(key, kills) {
+  const next = encounterMilestones[key].find(([kc]) => kills < kc);
+  return [raidModes[key] ?? key.replaceAll('_', ' '), kills < 0 ? 'Unranked' : kills, milestone(key, kills),
+    next ? next[0].toLocaleString() + ' KC for ' + next[1] + ' points' : 'Maximum reached'];
 }
 
 function bosses(b) {
@@ -276,27 +303,17 @@ function bosses(b) {
 
   for (let k of bossKeys) {
     if (b[k] && Number.isFinite(b[k].kills)) {
-      rows.push([
-        k.replaceAll("_", " "),
-        b[k].kills < 0 ? "Unranked" : b[k].kills,
-        milestone(b[k].kills, false)
-      ]);
+      rows.push(encounterRow(k, b[k].kills));
     }
   }
 
   for (let g of raidGroups) {
-    let vals = g
+    let vals = [...g].reverse()
       .filter(k => b[k] && Number.isFinite(b[k].kills))
-      .map(k => [k, b[k].kills, milestone(b[k].kills, true)]);
+      .map(k => encounterRow(k, b[k].kills));
 
     if (vals.length) {
-      let v = vals.sort((a, b) => b[2] - a[2])[0];
-
-      rows.push([
-        g[0].replaceAll("_", " ") + " (best mode)",
-        v[1] < 0 ? "Unranked" : v[1],
-        v[2]
-      ]);
+      rows.push(vals.sort((a, b) => b[2] - a[2] || Number(a[1] === "Unranked") - Number(b[1] === "Unranked"))[0]);
     }
   }
 
@@ -306,7 +323,7 @@ function bosses(b) {
     "boss",
     bossScore === null
       ? "No supported boss data"
-      : "Draft boss/raid points: " + bossScore +
+      : "Boss and raid points: " + bossScore +
         " • Unranked scores zero; absent metrics omitted."
   );
 
@@ -319,13 +336,13 @@ function drawBoss() {
     "boss",
     bossScore === null
       ? "No supported boss data"
-      : "Draft boss/raid points: " + bossScore +
+      : "Boss and raid points: " + bossScore +
         " • Unranked scores zero; absent metrics omitted."
   );
 
   table(
     "boss",
-    ["Encounter", "KC", "Points"],
+    ["Encounter / raid mode counted", "KC", "Points", "Next milestone"],
     bossRows.filter(r => $("showZero").checked || Number(r[1]) > 0)
   );
 }
@@ -545,7 +562,7 @@ function render() {
   for (const [label, value] of [
     ['Equipment unlocks', logScore],
     ['Boss / raid milestones', bossScore],
-    ['Combat achievements', caScore],
+    ['Combat achievements', caScore === null ? null : caScore + ' / ' + caValues.at(-1)],
     ['Skill levels / XP', levelScore],
     ['Skilling unlocks', skillLog]
   ]) {
@@ -904,7 +921,7 @@ let rosterBusy = false;
 let scanBusy = false;
 let stopScan = false;
 
-const cacheKey = 'ausvanguard-v8-scores';
+const cacheKey = 'ausvanguard-kc-milestones-scores';
 let scoreCache = {};
 
 try {
@@ -1138,11 +1155,11 @@ async function memberScore(m) {
     if ([...bossKeys, ...raidGroups.flat()].some(valid)) {
       kc = bossKeys
         .filter(valid)
-        .reduce((s, k) => s + milestone(b[k].kills, false), 0) +
+        .reduce((s, k) => s + milestone(k, b[k].kills), 0) +
         raidGroups.reduce(
           (s, g) => s + Math.max(
             0,
-            ...g.filter(valid).map(k => milestone(b[k].kills, true))
+            ...g.filter(valid).map(k => milestone(k, b[k].kills))
           ),
           0
         );
