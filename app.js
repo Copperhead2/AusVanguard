@@ -855,7 +855,7 @@ $('form').onsubmit = async e => {
     (async () => {
       try {
         let p = await get(
-          'https://ausvanguard-api.liam-gibson250.workers.dev/collection-log?player=' + n
+          'https://ausvanguard-api.ausvanguard-clan.workers.dev/collection-log?player=' + n
         );
 
         if (p.error) {
@@ -1100,7 +1100,7 @@ async function memberScore(m) {
   let [p, l, a] = await Promise.allSettled([
     get('https://api.wiseoldman.net/v2/players/' + n),
     get(
-      'https://ausvanguard-api.liam-gibson250.workers.dev/collection-log?player=' + n
+      'https://ausvanguard-api.ausvanguard-clan.workers.dev/collection-log?player=' + n
     ),
     get(
       'https://api.runeprofile.com/v1/accounts/' +
