@@ -14,7 +14,7 @@ function loyaltyFor(days) {
 const $ = id => document.getElementById(id);
 
 const rankNames = {
-  pv: ['Goon', 'Paladin', 'TzTok', 'TzKal'],
+  pv: ['Goon', 'TzTok', 'TzKal', 'Imp'],
   sk: ['Skiller', 'Artisan', 'Prodigy', 'Completionist']
 };
 
@@ -274,8 +274,8 @@ const raidGroups = [
   ["tombs_of_amascut", "tombs_of_amascut_expert"]
 ];
 
-// Preserve the gear checklist used for the TzKal review when item points change.
-const tzkalGearIds = new Set([13652, 22325, 26376, 26378, 26380, 20997, 27226, 27229, 27232, 26235, 26372, 21018, 21021, 21024, 27277, 21043, 21003, 24417, 24511, 24514, 24517]);
+// Preserve the gear checklist used for the highest PvM rank review when item points change.
+const topPvmGearIds = new Set([13652, 22325, 26376, 26378, 26380, 20997, 27226, 27229, 27232, 26235, 26372, 21018, 21021, 21024, 27277, 21043, 21003, 24417, 24511, 24514, 24517]);
 
 const bossAwards = [2, 5, 10, 15, 25, 40, 50];
 const raidAwards = [5, 10, 20, 30, 50, 75, 100];
@@ -724,7 +724,7 @@ function render() {
       (unlocked === null
         ? 'Unknown'
         : catalogue.filter(r =>
-          r[3] === style && tzkalGearIds.has(r[1][0]) && earned(r)
+          r[3] === style && topPvmGearIds.has(r[1][0]) && earned(r)
         ).length + ' / 3 proposed minimum')
     )
   ]) {
