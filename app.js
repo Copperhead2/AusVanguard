@@ -14,7 +14,7 @@ function loyaltyFor(days) {
 const $ = id => document.getElementById(id);
 
 const rankNames = {
-  pv: ['Berserker', 'Inquisitor', 'Destroyer', 'TzKal'],
+  pv: ['Goon', 'Paladin', 'TzTok', 'TzKal'],
   sk: ['Skiller', 'Artisan', 'Prodigy', 'Completionist']
 };
 
